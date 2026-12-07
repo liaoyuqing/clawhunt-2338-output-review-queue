@@ -1,0 +1,135 @@
+﻿pipeline_status_code: 201
+{
+  "run_status": "succeeded",
+  "artifact_count": 4,
+  "review_item_count": 4,
+  "steps": [
+    {
+      "step": "generate",
+      "status": "succeeded",
+      "artifact_count": 4
+    },
+    {
+      "step": "sensitive_scan",
+      "status": "succeeded",
+      "total_flags": 4,
+      "flagged_artifacts": 3
+    },
+    {
+      "step": "push_review",
+      "status": "succeeded",
+      "level": "L1",
+      "review_item_count": 4
+    }
+  ],
+  "review_items": [
+    {
+      "artifact_type": "chapter",
+      "level": "L1",
+      "artifact_version": 1,
+      "sensitive_flag_count": 1,
+      "prompt_version": "pv-smoke-001",
+      "status": "pending"
+    },
+    {
+      "artifact_type": "episode_intro",
+      "level": "L1",
+      "artifact_version": 1,
+      "sensitive_flag_count": 0,
+      "prompt_version": "pv-smoke-001",
+      "status": "pending"
+    },
+    {
+      "artifact_type": "quote_candidates",
+      "level": "L1",
+      "artifact_version": 1,
+      "sensitive_flag_count": 2,
+      "prompt_version": "pv-smoke-001",
+      "status": "pending"
+    },
+    {
+      "artifact_type": "clip_script",
+      "level": "L1",
+      "artifact_version": 1,
+      "sensitive_flag_count": 1,
+      "prompt_version": "pv-smoke-001",
+      "status": "pending"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_type": "chapter",
+      "version": 1,
+      "review_status": "in_review",
+      "review_item_id_present": true
+    },
+    {
+      "artifact_type": "episode_intro",
+      "version": 1,
+      "review_status": "in_review",
+      "review_item_id_present": true
+    },
+    {
+      "artifact_type": "quote_candidates",
+      "version": 1,
+      "review_status": "in_review",
+      "review_item_id_present": true
+    },
+    {
+      "artifact_type": "clip_script",
+      "version": 1,
+      "review_status": "in_review",
+      "review_item_id_present": true
+    }
+  ]
+}
+bad_signature_status: 401 {'error': {'code': 'invalid_signature', 'message': 'signature does not match raw body'}}
+callback_status: 200 {"review_item_id": "f12be9e6-b010-4594-9d0a-89fc942720b8", "event_id": "evt-smoke-001", "decision": "approved", "artifact_id": "15f46256-49d9-4fd5-944f-fbd78fe6c908", "artifact_review_status": "approved", "applied": true, "idempotent": false}
+duplicate_callback_status: 200 {"review_item_id": "f12be9e6-b010-4594-9d0a-89fc942720b8", "event_id": "evt-smoke-001", "decision": "approved", "artifact_id": "15f46256-49d9-4fd5-944f-fbd78fe6c908", "artifact_review_status": "approved", "applied": false, "idempotent": true}
+adoption_rates_status: 200
+{
+  "org_id": "11111111-1111-4111-8111-111111111111",
+  "project_id": "d128b8f9-ca71-4537-9b5b-ac50b850f8c9",
+  "denominator": "reviewed_artifacts(approved+rejected)",
+  "rows": [
+    {
+      "artifact_type": "chapter",
+      "label": "章节",
+      "approved_count": 1,
+      "rejected_count": 0,
+      "total_reviewed": 1,
+      "total_artifacts": 1,
+      "adoption_rate": 1.0
+    },
+    {
+      "artifact_type": "episode_intro",
+      "label": "节目介绍",
+      "approved_count": 0,
+      "rejected_count": 0,
+      "total_reviewed": 0,
+      "total_artifacts": 1,
+      "adoption_rate": 0.0
+    },
+    {
+      "artifact_type": "quote_candidates",
+      "label": "金句候选集",
+      "approved_count": 0,
+      "rejected_count": 0,
+      "total_reviewed": 0,
+      "total_artifacts": 1,
+      "adoption_rate": 0.0
+    },
+    {
+      "artifact_type": "clip_script",
+      "label": "切片脚本",
+      "approved_count": 0,
+      "rejected_count": 0,
+      "total_reviewed": 0,
+      "total_artifacts": 1,
+      "adoption_rate": 0.0
+    }
+  ],
+  "approved_count": 1,
+  "rejected_count": 0,
+  "total_reviewed": 1
+}

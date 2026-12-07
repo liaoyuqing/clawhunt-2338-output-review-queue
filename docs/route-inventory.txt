@@ -1,0 +1,25 @@
+﻿module route inventory
+  GET    /api/ip/adoption-rates                               external_send=False adoption rate per artifact type
+  GET    /api/ip/artifacts/{artifact_id}                      external_send=False read one artifact
+  GET    /api/ip/openapi.json                                 external_send=False OpenAPI schema for the module
+  GET    /api/ip/pipeline-runs/{run_id}                       external_send=False read one pipeline run
+  GET    /api/ip/projects/{project_id}                        external_send=False read a project
+  GET    /api/ip/projects/{project_id}/review-items           external_send=False list stub review-queue items of a project
+  GET    /healthz                                             external_send=False liveness probe
+  POST   /api/ip/artifacts/{artifact_id}/export               external_send=False build a local publish draft for approved and guest-confirmed artifacts
+  POST   /api/ip/artifacts/{artifact_id}/guest-confirm        external_send=False record guest confirmation for an approved artifact
+  POST   /api/ip/artifacts/{artifact_id}/push-review          external_send=False push a draft artifact into the L1 review queue
+  POST   /api/ip/artifacts/{artifact_id}/regenerate           external_send=False regenerate a rejected artifact as a new draft version
+  POST   /api/ip/projects                                     external_send=False create a fictional IP project
+  POST   /api/ip/projects/{project_id}/pipeline-runs          external_send=False run generate -> sensitive scan -> push_review
+  POST   /api/ip/review-callbacks                             external_send=False receive signed approved/rejected callbacks from the review queue
+routes=14
+policy_entries=14
+unregistered=0
+external_send_routes=0
+deny_token_hits=0
+outbound_call_sites=0
+export_route=POST /api/ip/artifacts/{artifact_id}/export guards=approved,guest_confirmed external_send=false
+PASS: no route can send an IP artifact out of the platform without review
+SELF-TEST PASS: detected 5 violations in the synthetic app
+SELF-TEST PASS: real app clean (routes=14)

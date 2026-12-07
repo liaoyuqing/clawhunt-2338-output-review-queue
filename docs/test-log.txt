@@ -1,0 +1,45 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+metadata: {'Python': '3.11.9', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.7.0'}, 'Plugins': {'hypothesis': '6.170.27', 'asyncio': '1.5.0', 'cov': '6.0.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0', 'timeout': '2.3.1', 'xdist': '3.6.1', 'schemathesis': '4.35.0', 'Faker': '40.69.0', 'anyio': '4.15.1', 'hydra-core': '1.3.2', 'typeguard': '4.5.2'}, 'JAVA_HOME': 'D:\\dev\\jdk-17.0.20+8'}
+rootdir: E:\AI接单\Clawhunt-2\delivery\work\2338
+configfile: pytest.ini
+testpaths: tests
+plugins: hypothesis-6.170.27, asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, timeout-2.3.1, xdist-3.6.1, schemathesis-4.35.0, Faker-40.69.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 25 items
+
+tests/test_adoption.py::test_adoption_rate_per_artifact_type PASSED      [  4%]
+tests/test_adoption.py::test_adoption_scope_is_tenant_scoped PASSED      [  8%]
+tests/test_callbacks.py::test_bad_signature_returns_401_and_changes_nothing PASSED [ 12%]
+tests/test_callbacks.py::test_missing_signature_returns_401 PASSED       [ 16%]
+tests/test_callbacks.py::test_stale_timestamp_returns_401 PASSED         [ 20%]
+tests/test_callbacks.py::test_approved_callback_writes_status_and_comment PASSED [ 24%]
+tests/test_callbacks.py::test_rejected_callback_keeps_comment_for_regeneration PASSED [ 28%]
+tests/test_callbacks.py::test_duplicate_event_id_is_idempotent PASSED    [ 32%]
+tests/test_callbacks.py::test_same_decision_with_new_event_id_is_noop PASSED [ 36%]
+tests/test_callbacks.py::test_conflicting_decision_returns_409 PASSED    [ 40%]
+tests/test_callbacks.py::test_concurrent_duplicate_callbacks_apply_once PASSED [ 44%]
+tests/test_callbacks.py::test_unknown_review_item_returns_404 PASSED     [ 48%]
+tests/test_export_and_regenerate.py::test_export_before_approval_is_blocked PASSED [ 52%]
+tests/test_export_and_regenerate.py::test_guest_confirm_before_approval_is_blocked PASSED [ 56%]
+tests/test_export_and_regenerate.py::test_approved_but_not_confirmed_cannot_be_exported PASSED [ 60%]
+tests/test_export_and_regenerate.py::test_approved_and_confirmed_exports_local_publish_draft PASSED [ 64%]
+tests/test_export_and_regenerate.py::test_rejected_artifact_can_be_regenerated_as_new_draft PASSED [ 68%]
+tests/test_export_and_regenerate.py::test_regenerate_requires_rejected_status PASSED [ 72%]
+tests/test_export_and_regenerate.py::test_regenerate_after_approval_is_blocked PASSED [ 76%]
+tests/test_pipeline_review.py::test_pipeline_creates_one_l1_item_for_each_of_four_types PASSED [ 80%]
+tests/test_pipeline_review.py::test_second_pipeline_run_bumps_versions PASSED [ 84%]
+tests/test_pipeline_review.py::test_push_review_is_idempotent_for_existing_item PASSED [ 88%]
+tests/test_pipeline_review.py::test_pipeline_rejects_unknown_type PASSED [ 92%]
+tests/test_route_inventory.py::test_route_inventory_confirms_no_unreviewed_send_path PASSED [ 96%]
+tests/test_route_inventory.py::test_route_inventory_self_test_detects_synthetic_publish_route PASSED [100%]
+
+============================== warnings summary ===============================
+C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\starlette\testclient.py:40
+  C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 25 passed, 1 warning in 102.35s (0:01:42) ==================

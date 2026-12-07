@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+*.log
+docs/local/
+
+# Delivery metadata supplied by the bidding platform, not part of the project.
+problem-raw.json
+REQUIREMENT.md
+REVIEW.md
+REVIEW-ROUND-*.md
+HANDOFF.md
+BLOCKER.md
