@@ -54,14 +54,18 @@ def adoption_report(
                 "rejected_count": rejected,
                 "total_reviewed": reviewed,
                 "total_artifacts": total_artifacts,
-                "adoption_rate": round(approved / reviewed, 4) if reviewed else 0.0,
+                # Order specification: adoption rate = approved / all artifacts of this type.
+                "adoption_rate": round(approved / total_artifacts, 4) if total_artifacts else 0.0,
+                # Auxiliary metric kept for review throughput: approved / decided artifacts.
+                "adoption_rate_reviewed": round(approved / reviewed, 3) if reviewed else 0.0,
             }
         )
 
     return {
         "org_id": org_id,
         "project_id": project_id,
-        "denominator": "reviewed_artifacts(approved+rejected)",
+        "denominator": "total_artifacts",
+        "denominator_reviewed": "reviewed_artifacts(approved+rejected)",
         "rows": result_rows,
         "approved_count": approved_total,
         "rejected_count": rejected_total,

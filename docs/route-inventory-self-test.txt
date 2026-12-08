@@ -1,0 +1,2 @@
+SELF-TEST PASS: detected 5 violations in the synthetic app
+SELF-TEST PASS: real app clean (routes=14)

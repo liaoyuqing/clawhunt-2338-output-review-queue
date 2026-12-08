@@ -126,12 +126,14 @@ class AdoptionRow(BaseModel):
     total_reviewed: int
     total_artifacts: int
     adoption_rate: float
+    adoption_rate_reviewed: float
 
 
 class AdoptionReport(BaseModel):
     org_id: UUID
     project_id: UUID | None
     denominator: str
+    denominator_reviewed: str
     rows: list[AdoptionRow]
     approved_count: int
     rejected_count: int

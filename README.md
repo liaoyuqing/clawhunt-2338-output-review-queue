@@ -146,9 +146,13 @@ draft --push_review--> in_review --approved--> approved --guest-confirm--> appro
 
 ## 10. 采纳率口径
 
-`GET /api/ip/adoption-rates?project_id=...` 按产出类型返回 `approved_count`、`rejected_count`、
-`total_reviewed`（分母 = 已复核数 = approved + rejected）、`total_artifacts`（该类型全部版本数）与
-`adoption_rate = approved / total_reviewed`（无已复核时为 0）。未复核的 `draft`/`in_review` 不计入分母。
+`GET /api/ip/adoption-rates?project_id=...` 的主指标按订单口径：`adoption_rate = approved_count / total_artifacts`
+（分母是该类型全部版本数，含 draft/in_review，保留 4 位小数），返回体 `denominator = "total_artifacts"`。
+
+同时附带「已完成决策」口径作为附加字段：`adoption_rate_reviewed = approved_count / (approved + rejected)`
+（保留 3 位小数，`denominator_reviewed = "reviewed_artifacts(approved+rejected)"`），仅供评审吞吐参考，
+不改变主指标。每行另返回 `approved_count`、`rejected_count`、`total_reviewed`、`total_artifacts`。
+无产出时两条比率均为 0。
 
 ## 11. 环境说明
 

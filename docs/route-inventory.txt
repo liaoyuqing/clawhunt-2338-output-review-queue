@@ -1,4 +1,4 @@
-﻿module route inventory
+module route inventory
   GET    /api/ip/adoption-rates                               external_send=False adoption rate per artifact type
   GET    /api/ip/artifacts/{artifact_id}                      external_send=False read one artifact
   GET    /api/ip/openapi.json                                 external_send=False OpenAPI schema for the module
@@ -21,5 +21,3 @@ deny_token_hits=0
 outbound_call_sites=0
 export_route=POST /api/ip/artifacts/{artifact_id}/export guards=approved,guest_confirmed external_send=false
 PASS: no route can send an IP artifact out of the platform without review
-SELF-TEST PASS: detected 5 violations in the synthetic app
-SELF-TEST PASS: real app clean (routes=14)
