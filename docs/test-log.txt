@@ -1,4 +1,4 @@
-﻿# 本机绝对路径已替换为占位符，测试结果文本未改动
+﻿# 本机绝对路径已用 <...> 代替，测试输出文本未改动
 ============================= test session starts =============================
 platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- <venv-python>
 cachedir: .pytest_cache
