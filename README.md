@@ -36,7 +36,7 @@ app/
 alembic/versions/         初始迁移（6 张表、部分唯一索引）
 scripts/route_inventory.py  路由清单检查（AC3）+ 反向对照 --self-test
 scripts/smoke_demo.py       一条命令演示流水线与回调
-tests/                    25 个 pytest 用例
+tests/                    26 个 pytest 用例
 ```
 
 ## 3. 环境变量
